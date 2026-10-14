@@ -5,9 +5,14 @@ import net.fluxedmod.gnawedmajiks.block.entity.ModBlockEntities;
 import net.fluxedmod.gnawedmajiks.block.entity.renderer.PriPedestalBlockEntityRenderer;
 import net.fluxedmod.gnawedmajiks.block.entity.renderer.SecPedestalBlockEntityRenderer;
 import net.fluxedmod.gnawedmajiks.block.entity.renderer.TriPedestalBlockEntityRenderer;
+import net.fluxedmod.gnawedmajiks.entity.ModEntities;
+import net.fluxedmod.gnawedmajiks.entity.client.ModModelLayerLocations;
+import net.fluxedmod.gnawedmajiks.entity.client.PalacaqueModel;
+import net.fluxedmod.gnawedmajiks.entity.client.PalacaqueRenderer;
 import net.fluxedmod.gnawedmajiks.keymapping.ModKeyMappings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
@@ -43,6 +48,12 @@ public class GnawedMajiksClient {
         // Some client setup code
         GnawedMajiks.LOGGER.info("HELLO FROM CLIENT SETUP");
         GnawedMajiks.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+        EntityRenderers.register(ModEntities.PALACAQUE.get(), PalacaqueRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(ModModelLayerLocations.PALACAQUE, PalacaqueModel::createBodyLayer);
     }
 
     @SubscribeEvent

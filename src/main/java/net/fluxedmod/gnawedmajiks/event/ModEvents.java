@@ -2,10 +2,13 @@ package net.fluxedmod.gnawedmajiks.event;
 
 import net.fluxedmod.gnawedmajiks.GnawedMajiks;
 import net.fluxedmod.gnawedmajiks.attachmenttype.ModAttachmentTypes;
+import net.fluxedmod.gnawedmajiks.entity.ModEntities;
+import net.fluxedmod.gnawedmajiks.entity.custom.PalacaqueEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -60,6 +63,11 @@ public class ModEvents {
         if (player.hasData(ModAttachmentTypes.ENAMEL)) {
             player.setData(ModAttachmentTypes.ENAMEL, 10f);
         }
+    }
+
+    @SubscribeEvent
+    public static void registerAttributes(EntityAttributeCreationEvent event)  {
+        event.put(ModEntities.PALACAQUE.get(), PalacaqueEntity.createPalacaqueAttribues().build());
     }
 }
 

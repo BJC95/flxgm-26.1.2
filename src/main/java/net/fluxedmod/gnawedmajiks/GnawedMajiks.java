@@ -6,6 +6,7 @@ import net.fluxedmod.gnawedmajiks.block.ModBlocks;
 import net.fluxedmod.gnawedmajiks.block.entity.ModBlockEntities;
 import net.fluxedmod.gnawedmajiks.creativetab.ModCreativeModeTabs;
 import net.fluxedmod.gnawedmajiks.effect.ModEffects;
+import net.fluxedmod.gnawedmajiks.entity.ModEntities;
 import net.fluxedmod.gnawedmajiks.item.ModItems;
 import net.fluxedmod.gnawedmajiks.recipe.ModRecipes;
 import net.fluxedmod.gnawedmajiks.sound.ModSounds;
@@ -42,6 +43,7 @@ public class GnawedMajiks {
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
+        ModEntities.register(modEventBus);
 
         ModAttachmentTypes.register(modEventBus);
         ModEffects.register(modEventBus);

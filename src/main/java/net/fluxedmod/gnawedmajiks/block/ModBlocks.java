@@ -184,6 +184,7 @@ public class ModBlocks {
                     .sound(SoundType.GLASS)));
     public static final DeferredBlock<Block> COMPRESSED_TEARS = registerBlock("compressed_frozen_tears",
             properties -> new Block(properties
+                    .friction(0.999f)
                     .strength(1.9f)
                     .explosionResistance(2.3f)
                     .sound(SoundType.BASALT)));
@@ -198,6 +199,33 @@ public class ModBlocks {
                     .strength(0.2f)
                     .explosionResistance(0.2f)
                     .sound(SoundType.MOSS))
+            {
+                @Override
+                public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    return true;
+                }
+
+                @Override
+                public boolean ignitedByLava(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    return true;
+                }
+
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    return 100;
+                }
+
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+                    return 60;
+                }
+            });
+    public static final DeferredBlock<Block> ROOTMOSS_CARPET = registerBlock("rootmoss_carpet",
+            properties -> new MossyCarpetBlock(properties
+                    .strength(0.2f)
+                    .explosionResistance(0.2f)
+                    .sound(SoundType.MOSS))
+
             {
                 @Override
                 public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {

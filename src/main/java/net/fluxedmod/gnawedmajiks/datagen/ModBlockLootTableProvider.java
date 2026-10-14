@@ -37,6 +37,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.COMPRESSED_TEARS.get());
         dropSelf(ModBlocks.GRIEF.get());
         dropSelf(ModBlocks.ROOTMOSS.get());
+        dropSelf(ModBlocks.ROOTMOSS_CARPET.get());
 
         dropSelf(ModBlocks.SORROWSPRUCE_LOG.get());
         dropSelf(ModBlocks.SORROWSPRUCE_PLANKS.get());

@@ -35,6 +35,7 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> TOOTH_SPIKE_KEY = registerKey("tooth_spike_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TEAR_SPIKE_KEY = registerKey("tear_spike_key");
     public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_BLOCK = registerKey("rootmoss_block_key");
+    public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_CARPET = registerKey("rootmoss_block_key");
     public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_PATCH = registerKey("rootmoss_patch_key");
 
 
@@ -69,14 +70,22 @@ public class ModConfiguredFeatures {
         FeatureUtils.register(
                 context,
                 ROOTMOSS_BLOCK,
-                Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(
-                        new WeightedStateProvider(
-                                WeightedList.<BlockState>builder()
-                                        .add(ModBlocks.ROOTMOSS.get().defaultBlockState(), 25)
-                        )
+                Feature.REPLACE_SINGLE_BLOCK,
+                new ReplaceBlockConfiguration(
+                        ModBlocks.ROOTMOSS.get().defaultBlockState(),
+                        ModBlocks.TOOTHSLATE.get().defaultBlockState()
                 )
         );
+        FeatureUtils.register(
+                context,
+                ROOTMOSS_CARPET,
+                Feature.REPLACE_SINGLE_BLOCK,
+                new ReplaceBlockConfiguration(
+                        ModBlocks.ROOTMOSS_CARPET.get().defaultBlockState(),
+                        Blocks.AIR.defaultBlockState()
+                )
+        );
+
         FeatureUtils.register(
                 context,
                 ROOTMOSS_PATCH,

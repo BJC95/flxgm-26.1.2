@@ -28,6 +28,7 @@ public class ModCreativeModeTabs {
 
                       output.accept(ModBlocks.TOOTHSLATE.get());
                       output.accept(ModBlocks.FANG_BLOCK.get());
+                      output.accept(ModItems.PALACAQUE_SPAWN_EGG.get());
 
                       output.accept(ModBlocks.SANGUINE_TOOTHSLATE.get());
 

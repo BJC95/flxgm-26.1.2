@@ -1,6 +1,7 @@
 package net.fluxedmod.gnawedmajiks.item;
 
 import net.fluxedmod.gnawedmajiks.GnawedMajiks;
+import net.fluxedmod.gnawedmajiks.entity.ModEntities;
 import net.fluxedmod.gnawedmajiks.item.custom.BloodVialItem;
 import net.fluxedmod.gnawedmajiks.item.custom.EnamelControllerItem;
 import net.minecraft.world.item.*;
@@ -36,6 +37,9 @@ public class ModItems {
     public static final DeferredItem<Item> ENAMEL_CONTROLLER = ITEMS.registerItem("enamel_controller",
             properties -> new EnamelControllerItem(properties
                     .rarity(Rarity.EPIC)));
+
+    public static final DeferredItem<Item> PALACAQUE_SPAWN_EGG = ITEMS.registerItem("palacaque_spawn_egg",
+            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.PALACAQUE.get())));
 
 
     public static void register(IEventBus eventBus) {

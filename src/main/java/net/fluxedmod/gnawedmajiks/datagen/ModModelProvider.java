@@ -38,6 +38,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.FILLED_BLOOD_VIAL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ENAMEL_CONTROLLER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HYPERDONTA_BOTTLE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.PALACAQUE_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
 
         //BLOCKS
         blockModels.createTrivialCube(ModBlocks.TOOTHSLATE.get());
@@ -49,6 +50,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.NEUROSAND.get());
         blockModels.createTrivialCube(ModBlocks.GRIEF.get());
         blockModels.createTrivialCube(ModBlocks.ROOTMOSS.get());
+        blockModels.createMossyCarpet(ModBlocks.ROOTMOSS_CARPET.get());
 
         createTopSideBottomBlock(ModBlocks.NEUROSANDSTONE.get(), blockModels);
 
