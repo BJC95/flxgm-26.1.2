@@ -73,7 +73,6 @@ public class ModModelProvider extends ModelProvider {
 
         createTopSideBottomBlock(ModBlocks.PRI_PEDESTAL.get(), blockModels);
         createTopSideBlock(ModBlocks.SEC_PEDESTAL.get(), blockModels);
-        createTopSideBlock(ModBlocks.TRI_PEDESTAL.get(), blockModels);
     }
 
     public static void createTopSideBottomBlock(Block block, BlockModelGenerators blockModels) {

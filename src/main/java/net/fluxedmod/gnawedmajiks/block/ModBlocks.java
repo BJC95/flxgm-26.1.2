@@ -261,12 +261,6 @@ public class ModBlocks {
                     .explosionResistance(3f)
                     .noOcclusion()
                     .sound(SoundType.STONE)));
-    public static final DeferredBlock<Block> TRI_PEDESTAL = registerBlock("tertiary_dental_pedestal",
-            properties -> new TriPedestalBlock(properties
-                    .strength(4f)
-                    .explosionResistance(3f)
-                    .noOcclusion()
-                    .sound(SoundType.STONE)));
 
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function) {

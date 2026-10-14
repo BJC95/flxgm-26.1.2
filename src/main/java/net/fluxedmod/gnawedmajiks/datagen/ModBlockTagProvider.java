@@ -41,7 +41,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.PRI_PEDESTAL.get())
                 .add(ModBlocks.SEC_PEDESTAL.get())
-                .add(ModBlocks.TRI_PEDESTAL.get())
 
                 .add(ModBlocks.TOOTHSLATE.get())
                 .add(ModBlocks.SANGUINE_TOOTHSLATE.get())

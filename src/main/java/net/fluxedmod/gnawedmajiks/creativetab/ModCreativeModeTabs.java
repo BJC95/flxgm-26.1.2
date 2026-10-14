@@ -57,7 +57,6 @@ public class ModCreativeModeTabs {
 
                       output.accept(ModBlocks.PRI_PEDESTAL.get());
                       output.accept(ModBlocks.SEC_PEDESTAL.get());
-                      output.accept(ModBlocks.TRI_PEDESTAL.get());
                     }).build());
 
     public static void register(IEventBus eventBus) {

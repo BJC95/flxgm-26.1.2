@@ -56,7 +56,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                 ModBlocks.SORROWSPRUCE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(ModBlocks.PRI_PEDESTAL.get());
         dropSelf(ModBlocks.SEC_PEDESTAL.get());
-        dropSelf(ModBlocks.TRI_PEDESTAL.get());
     }
 
     protected LootTable.Builder createMultipleOreDrops(Block pBlock, Item item, float minDrops, float maxDrops) {

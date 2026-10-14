@@ -4,7 +4,6 @@ import net.fluxedmod.gnawedmajiks.GnawedMajiks;
 import net.fluxedmod.gnawedmajiks.block.ModBlocks;
 import net.fluxedmod.gnawedmajiks.block.entity.custom.SecPedestalBlockEntity;
 import net.fluxedmod.gnawedmajiks.block.entity.custom.PriPedestalBlockEntity;
-import net.fluxedmod.gnawedmajiks.block.entity.custom.TriPedestalBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -22,9 +21,6 @@ public class ModBlockEntities {
     public static final Supplier<BlockEntityType<SecPedestalBlockEntity>> SEC_PEDESTAL_BE =
             BLOCK_ENTITIES.register("sec_pedestal_be", () -> new BlockEntityType<>(
                     SecPedestalBlockEntity::new, ModBlocks.SEC_PEDESTAL.get()));
-    public static final Supplier<BlockEntityType<TriPedestalBlockEntity>> TRI_PEDESTAL_BE =
-            BLOCK_ENTITIES.register("tri_pedestal_be", () -> new BlockEntityType<>(
-                    TriPedestalBlockEntity::new, ModBlocks.TRI_PEDESTAL.get()));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

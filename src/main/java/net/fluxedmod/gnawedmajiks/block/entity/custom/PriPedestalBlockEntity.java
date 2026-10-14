@@ -2,6 +2,7 @@ package net.fluxedmod.gnawedmajiks.block.entity.custom;
 
 import net.fluxedmod.gnawedmajiks.block.ModBlocks;
 import net.fluxedmod.gnawedmajiks.block.entity.ModBlockEntities;
+import net.fluxedmod.gnawedmajiks.item.ModItems;
 import net.fluxedmod.gnawedmajiks.recipe.ModRecipes;
 import net.fluxedmod.gnawedmajiks.recipe.PedestalRecipe;
 import net.fluxedmod.gnawedmajiks.recipe.PedestalRecipeInput;
@@ -12,26 +13,19 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.joml.Vector2i;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class PriPedestalBlockEntity extends AbstractPedestalBlockEntity {
-    public static List<Vector2i> offsets = List.of(
-            new Vector2i(1, 0),
-            new Vector2i(-1, 0),
-            new Vector2i(0, 1),
-            new Vector2i(0, -1),
-
-            new Vector2i(2, 0),
-            new Vector2i(-2, 0),
-            new Vector2i(0, 2),
-            new Vector2i(0, -2));
 
     public int count = 0;
     private int maxCount = 60; // 3 seconds
@@ -55,9 +49,20 @@ public class PriPedestalBlockEntity extends AbstractPedestalBlockEntity {
         } else {
             // if Crafting progress increases
             countUp();
-            spawnCraftingParticles(level);
         }
     }
+
+    private void removeItemsFromSidePedestals() {
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                BlockEntity blockEntity = level.getBlockEntity(getBlockPos().offset(x,0,z));
+                if (blockEntity instanceof SecPedestalBlockEntity secPedestalBlockEntity) {
+                    secPedestalBlockEntity.inventory.set(0, ItemResource.EMPTY, 0);
+                }
+            }
+        }
+    }
+
     private void countUp() {
         count++;
     }
@@ -80,25 +85,32 @@ public class PriPedestalBlockEntity extends AbstractPedestalBlockEntity {
     }
 
     private Optional<RecipeHolder<PedestalRecipe>> getCurrentRecipe() {
-        return ((ServerLevel) this.level).recipeAccess()
-                .getRecipeFor(ModRecipes.PEDESTAL_TYPE.get(), new PedestalRecipeInput(
-                        this.inventory.getResource(0).toStack(),
-
-                        offsets.stream().map(offset -> {
-                            if(hasSidePedestals()) {
-                                return ((SecPedestalBlockEntity) level.getBlockEntity(this.getBlockPos().offset(offset.x, 0, offset.y))).
-                                        inventory.getResource(0).toStack();
-                            } else {
-                                return ItemStack.EMPTY;
-                            }}).toList()), level);
+        if (this.level instanceof ServerLevel serverLevel) {
+            return serverLevel.recipeAccess()
+                    .getRecipeFor(ModRecipes.PEDESTAL_TYPE.get(),
+                            new PedestalRecipeInput(
+                                    this.inventory.getResource(0).toStack(),
+                                    this.getNearbyItems().stream().toList()
+                            ),
+                            this.level
+                    );
+        } else {
+            return null;
+        }
     }
 
-    private boolean hasSidePedestals() {
-        return offsets.stream().allMatch(this::isSidePedestal);
-    }
-
-    private boolean isSidePedestal(Vector2i offset) {
-        return level.getBlockState(this.getBlockPos().offset(offset.x, 0, offset.y)).is(ModBlocks.SEC_PEDESTAL);
+    private List<ItemStack> getNearbyItems() {
+        List<ItemStack> itemStacks = new ArrayList<>();
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                assert level != null;
+                BlockEntity blockEntity = level.getBlockEntity(getBlockPos().offset(x,0,z));
+                if (blockEntity instanceof SecPedestalBlockEntity secPedestalBlockEntity) {
+                        itemStacks.add(secPedestalBlockEntity.inventory.getResource(0).toStack());
+                }
+            }
+        }
+        return itemStacks;
     }
 
     private void exchangeItemInMainPedestal() {
@@ -108,30 +120,11 @@ public class PriPedestalBlockEntity extends AbstractPedestalBlockEntity {
                 this.inventory.set(0, ItemResource.of(pedestalRecipeRecipeHolder.value().output()), 1));
     }
 
-    private void removeItemsFromSidePedestals() {
-        offsets.forEach(offset -> ((SecPedestalBlockEntity) level.getBlockEntity(this.getBlockPos().offset(offset.x, 0, offset.y)))
-                .inventory.set(0, ItemResource.EMPTY, 0));
-    }
-
     private void spawnExplosionParticles(ServerLevel level) {
         double x = this.getBlockPos().getX();
         double y = this.getBlockPos().getY();
         double z = this.getBlockPos().getZ();
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER,
                 x + 0.5f, y + 1.2f, z + 0.5f, 0, 0, 0, 0, 0.25f);
-    }
-
-    private void spawnCraftingParticles(Level level) {
-        offsets.forEach(offset -> {
-            ItemStack stack = ((SecPedestalBlockEntity) level.getBlockEntity(this.getBlockPos().offset(offset.x, 0, offset.y))).inventory.getResource(0).toStack();
-            double x = this.getBlockPos().offset(offset.x, 0, offset.y).getX();
-            double y = this.getBlockPos().offset(offset.x, 0, offset.y).getY();
-            double z = this.getBlockPos().offset(offset.x, 0, offset.y).getZ();
-
-            BlockPos direction = getBlockPos().subtract(this.getBlockPos().offset(offset.x, 0, offset.y));
-
-            ((ServerLevel) level).sendParticles(new ItemParticleOption
-                    (ParticleTypes.ITEM, stack.getItem()), x + 0.5f, y + 1.2f, z + 0.5f, 0, direction.getX(), direction.getY(), direction.getZ(), 0.25f);
-        });
     }
 }

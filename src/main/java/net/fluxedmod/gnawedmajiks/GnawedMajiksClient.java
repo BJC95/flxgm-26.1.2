@@ -4,7 +4,6 @@ import net.fluxedmod.gnawedmajiks.attachmenttype.ModAttachmentTypes;
 import net.fluxedmod.gnawedmajiks.block.entity.ModBlockEntities;
 import net.fluxedmod.gnawedmajiks.block.entity.renderer.PriPedestalBlockEntityRenderer;
 import net.fluxedmod.gnawedmajiks.block.entity.renderer.SecPedestalBlockEntityRenderer;
-import net.fluxedmod.gnawedmajiks.block.entity.renderer.TriPedestalBlockEntityRenderer;
 import net.fluxedmod.gnawedmajiks.entity.ModEntities;
 import net.fluxedmod.gnawedmajiks.entity.client.ModModelLayerLocations;
 import net.fluxedmod.gnawedmajiks.entity.client.PalacaqueModel;
@@ -130,7 +129,6 @@ public class GnawedMajiksClient {
     public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.PRI_PEDESTAL_BE.get(), PriPedestalBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SEC_PEDESTAL_BE.get(), SecPedestalBlockEntityRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.TRI_PEDESTAL_BE.get(), TriPedestalBlockEntityRenderer::new);
     }
 
     private static @NonNull String getStage(Float enamel) {

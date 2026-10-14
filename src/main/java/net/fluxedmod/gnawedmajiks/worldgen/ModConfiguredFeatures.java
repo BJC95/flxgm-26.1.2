@@ -35,7 +35,7 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> TOOTH_SPIKE_KEY = registerKey("tooth_spike_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TEAR_SPIKE_KEY = registerKey("tear_spike_key");
     public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_BLOCK = registerKey("rootmoss_block_key");
-    public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_CARPET = registerKey("rootmoss_block_key");
+    public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_CARPET = registerKey("rootmoss_carpet_key");
     public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_PATCH = registerKey("rootmoss_patch_key");
 
 

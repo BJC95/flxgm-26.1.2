@@ -17,7 +17,7 @@ public class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PedestalRecipe>> PEDESTAL_SERIALIZER =
             SERIALIZERS.register("ritual", () -> new RecipeSerializer<>(PedestalRecipe.CODEC, PedestalRecipe.STREAM_CODEC));
     public static final DeferredHolder<RecipeType<?>, RecipeType<PedestalRecipe>> PEDESTAL_TYPE =
-            TYPES.register("ritual", () -> new RecipeType<PedestalRecipe>() {
+            TYPES.register("ritual", () -> new RecipeType<>() {
                 @Override
                 public String toString() {
                     return "ritual";

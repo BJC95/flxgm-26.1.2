@@ -16,6 +16,6 @@ public record PedestalRecipeInput(ItemStack mainPedestalItem, List<ItemStack> si
 
     @Override
     public int size() {
-        return 9;
+        return (sidePedestalItems.size()+1);
     }
 }
