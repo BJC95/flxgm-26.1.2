@@ -13,6 +13,7 @@ import net.fluxedmod.gnawedmajiks.sound.ModSounds;
 import net.fluxedmod.gnawedmajiks.worldgen.biome.ModBiomes;
 import net.fluxedmod.gnawedmajiks.worldgen.biome.ModSurfaceRules;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.neoforged.bus.api.IEventBus;
@@ -68,6 +69,7 @@ public class GnawedMajiks {
             // Stats.CUSTOM.get(ModStats.MANA_USED_TOTAL_STAT.get(), value -> value + " Mana");
 
             ModBiomes.registerBiomes();
+            ShapedRecipePattern.setCraftingSize(5,5);
         });
     }
 

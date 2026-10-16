@@ -1,19 +1,15 @@
 package net.fluxedmod.gnawedmajiks.block.entity.custom;
 
-import net.fluxedmod.gnawedmajiks.block.ModBlocks;
 import net.fluxedmod.gnawedmajiks.block.entity.ModBlockEntities;
-import net.fluxedmod.gnawedmajiks.item.ModItems;
 import net.fluxedmod.gnawedmajiks.recipe.ModRecipes;
 import net.fluxedmod.gnawedmajiks.recipe.PedestalRecipe;
 import net.fluxedmod.gnawedmajiks.recipe.PedestalRecipeInput;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -36,7 +32,7 @@ public class PriPedestalBlockEntity extends AbstractPedestalBlockEntity {
 
     /* PEDESTAL CRAFTING */
     public void tick(Level level, BlockPos pos, BlockState state) {
-        if (!hasRecipe())
+        if (!hasRecipe() || !getIfAllPedestals())
             return;
 
         if(countFinished()) {
@@ -53,12 +49,11 @@ public class PriPedestalBlockEntity extends AbstractPedestalBlockEntity {
     }
 
     private void removeItemsFromSidePedestals() {
-        for (int x = -1; x <= 1; x++) {
-            for (int z = -1; z <= 1; z++) {
-                BlockEntity blockEntity = level.getBlockEntity(getBlockPos().offset(x,0,z));
-                if (blockEntity instanceof SecPedestalBlockEntity secPedestalBlockEntity) {
-                    secPedestalBlockEntity.inventory.set(0, ItemResource.EMPTY, 0);
-                }
+        for (int i = 0; i <= offsets.size()-1; i++) {
+            assert level != null;
+            BlockEntity blockEntity = level.getBlockEntity(getBlockPos().offset(offsets.get(i).x, 0, offsets.get(i).y));
+            if ((blockEntity instanceof SecPedestalBlockEntity secPedestalBlockEntity)) {
+                secPedestalBlockEntity.inventory.set(0, ItemResource.EMPTY, 0);
             }
         }
     }
@@ -99,19 +94,41 @@ public class PriPedestalBlockEntity extends AbstractPedestalBlockEntity {
         }
     }
 
+    public static List<Vector2i> offsets = List.of(
+            new Vector2i(1, 0),
+            new Vector2i(0, 1),
+            new Vector2i(-1, 0),
+            new Vector2i(0, -1),
+
+            new Vector2i(2, 0),
+            new Vector2i(0, 2),
+            new Vector2i(-2, 0),
+            new Vector2i(0, -2));
+
     private List<ItemStack> getNearbyItems() {
         List<ItemStack> itemStacks = new ArrayList<>();
-        for (int x = -1; x <= 1; x++) {
-            for (int z = -1; z <= 1; z++) {
-                assert level != null;
-                BlockEntity blockEntity = level.getBlockEntity(getBlockPos().offset(x,0,z));
-                if (blockEntity instanceof SecPedestalBlockEntity secPedestalBlockEntity) {
-                        itemStacks.add(secPedestalBlockEntity.inventory.getResource(0).toStack());
-                }
+        for (int i = 0; i <= offsets.size()-1; i++) {
+            assert level != null;
+            BlockEntity blockEntity = level.getBlockEntity(getBlockPos().offset(offsets.get(i).x, 0, offsets.get(i).y));
+            if (blockEntity instanceof SecPedestalBlockEntity secPedestalBlockEntity) {
+                itemStacks.add(secPedestalBlockEntity.inventory.getResource(0).toStack());
+            }  else {
+                itemStacks.add(ItemStack.EMPTY);
             }
         }
         return itemStacks;
     }
+    private boolean getIfAllPedestals() {
+        for (int i = 0; i <= offsets.size()-1; i++) {
+            assert level != null;
+            BlockEntity blockEntity = level.getBlockEntity(getBlockPos().offset(offsets.get(i).x, 0, offsets.get(i).y));
+            if (!(blockEntity instanceof SecPedestalBlockEntity secPedestalBlockEntity)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 
     private void exchangeItemInMainPedestal() {
         Optional<RecipeHolder<PedestalRecipe>> recipe = getCurrentRecipe();
