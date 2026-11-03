@@ -1,0 +1,13 @@
+{
+  "type": "flx_gm:small_ritual",
+  "ingredients": [
+    "flx_gm:blood_vial",
+    "flx_gm:evoker_fang",
+    "flx_gm:evoker_fang",
+    "flx_gm:evoker_fang",
+    "flx_gm:evoker_fang"
+  ],
+  "result": {
+    "id": "minecraft:dirt"
+  }
+}

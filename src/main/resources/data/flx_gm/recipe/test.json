@@ -1,16 +1,17 @@
 {
   "type": "flx_gm:ritual",
   "ingredients": [
-    "flx_gm:blood_vial",
+    "minecraft:ender_pearl",
 
     "flx_gm:evoker_fang",
     "flx_gm:evoker_fang",
     "flx_gm:evoker_fang",
     "flx_gm:evoker_fang",
-    "flx_gm:evoker_fang",
-    "flx_gm:evoker_fang",
-    "flx_gm:evoker_fang",
-    "flx_gm:evoker_fang"
+
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air",
+    "minecraft:air"
   ],
   "result": {
     "id": "minecraft:dirt"

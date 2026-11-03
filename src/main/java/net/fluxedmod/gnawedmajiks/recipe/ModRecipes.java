@@ -23,6 +23,15 @@ public class ModRecipes {
                     return "ritual";
                 }
             });
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SmallPedestalRecipe>> SMALL_PEDESTAL_SERIALIZER =
+            SERIALIZERS.register("small_ritual", () -> new RecipeSerializer<>(SmallPedestalRecipe.CODEC, SmallPedestalRecipe.STREAM_CODEC));
+    public static final DeferredHolder<RecipeType<?>, RecipeType<SmallPedestalRecipe>> SMALL_PEDESTAL_TYPE =
+            TYPES.register("small_ritual", () -> new RecipeType<>() {
+                @Override
+                public String toString() {
+                    return "small_ritual";
+                }
+            });
 
     public static void register(IEventBus eventBus) {
         SERIALIZERS.register(eventBus);

@@ -9,6 +9,7 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
@@ -73,6 +74,7 @@ public class ModModelProvider extends ModelProvider {
 
         createTopSideBottomBlock(ModBlocks.PRI_PEDESTAL.get(), blockModels);
         createTopSideBlock(ModBlocks.SEC_PEDESTAL.get(), blockModels);
+
     }
 
     public static void createTopSideBottomBlock(Block block, BlockModelGenerators blockModels) {

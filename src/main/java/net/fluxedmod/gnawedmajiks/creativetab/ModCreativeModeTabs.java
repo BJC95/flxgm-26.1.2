@@ -54,6 +54,7 @@ public class ModCreativeModeTabs {
                       output.accept(ModBlocks.GRIEF.get());
 
                       output.accept(ModBlocks.ROOTMOSS.get());
+                      output.accept(ModBlocks.ROOTMOSS_CARPET.get());
 
                       output.accept(ModBlocks.PRI_PEDESTAL.get());
                       output.accept(ModBlocks.SEC_PEDESTAL.get());
