@@ -26,6 +26,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
+import net.neoforged.fml.common.Mod;
 
 import java.util.List;
 
@@ -34,8 +35,7 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SORROWSPRUCE_TREE_KEY = registerKey("sorrowspruce_tree_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TOOTH_SPIKE_KEY = registerKey("tooth_spike_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TEAR_SPIKE_KEY = registerKey("tear_spike_key");
-    public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_BLOCK = registerKey("rootmoss_block_key");
-    public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_CARPET = registerKey("rootmoss_carpet_key");
+    public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_VEGETATION = registerKey("rootmoss_vegetation_key");
     public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_PATCH = registerKey("rootmoss_patch_key");
 
 
@@ -69,20 +69,13 @@ public class ModConfiguredFeatures {
         ));
         FeatureUtils.register(
                 context,
-                ROOTMOSS_BLOCK,
-                Feature.REPLACE_SINGLE_BLOCK,
-                new ReplaceBlockConfiguration(
-                        ModBlocks.ROOTMOSS.get().defaultBlockState(),
-                        ModBlocks.TOOTHSLATE.get().defaultBlockState()
-                )
-        );
-        FeatureUtils.register(
-                context,
-                ROOTMOSS_CARPET,
-                Feature.REPLACE_SINGLE_BLOCK,
-                new ReplaceBlockConfiguration(
-                        ModBlocks.ROOTMOSS_CARPET.get().defaultBlockState(),
-                        Blocks.AIR.defaultBlockState()
+                ROOTMOSS_VEGETATION,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(
+                                WeightedList.<BlockState>builder()
+                                        .add(ModBlocks.ROOTMOSS_CARPET.get().defaultBlockState())
+                        )
                 )
         );
 
@@ -93,13 +86,12 @@ public class ModConfiguredFeatures {
                 new VegetationPatchConfiguration(
                         ModTags.Blocks.ROOTMOSS_REPLACEABLE,
                         BlockStateProvider.simple(ModBlocks.ROOTMOSS.get()),
-                        PlacementUtils.inlinePlaced(
-                                context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(ModConfiguredFeatures.ROOTMOSS_BLOCK)),
+                        PlacementUtils.inlinePlaced(context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(ROOTMOSS_VEGETATION)),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
                         0.0F,
                         5,
-                        0.6F,
+                        0.3F,
                         UniformInt.of(2, 4),
                         0.75F
                 )

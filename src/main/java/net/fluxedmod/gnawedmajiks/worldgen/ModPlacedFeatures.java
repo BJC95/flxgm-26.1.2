@@ -53,14 +53,14 @@ public class ModPlacedFeatures {
                         CountPlacement.of(UniformInt.of(4, 5)),
                         InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(70), VerticalAnchor.absolute(256))
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(70), VerticalAnchor.absolute(300))
                 ));
         register(context, TEAR_SPIKE_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.TEAR_SPIKE_KEY),
                 List.of(
                         CountPlacement.of(UniformInt.of(1, 4)),
                         InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(70), VerticalAnchor.absolute(256))
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(70), VerticalAnchor.absolute(300))
                 ));
 
         register(context, ROOTMOSS_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.ROOTMOSS_PATCH),
@@ -68,7 +68,7 @@ public class ModPlacedFeatures {
                         CountPlacement.of(UniformInt.of(1, 4)),
                         InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(80), VerticalAnchor.absolute(256))
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(90), VerticalAnchor.absolute(312))
                 ));
 
 
