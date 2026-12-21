@@ -75,9 +75,10 @@ public class ModCavityBiomes {
                 .hasPrecipitation(false).temperature(1.0F).downfall(0.0F)
                 .specialEffects((new BiomeSpecialEffects.Builder().waterColor(0xbdb113)).build())
                 .mobSpawnSettings(mobBuilder.build()).generationSettings(biomeBuilder.build())
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.color(237,237,200))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.color(194,153,165))
                 .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(ModSounds.MUSIC_CAVITY))
                 .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.ASH, 0.01F))
+                .setAttribute(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, ARGB.color(64,219,170,184))
                 .setAttribute(EnvironmentAttributes.AMBIENT_SOUNDS, new AmbientSounds(
                         Optional.of(SoundEvents.AMBIENT_CRIMSON_FOREST_LOOP),
                         Optional.of(new AmbientMoodSettings(SoundEvents.AMBIENT_BASALT_DELTAS_MOOD, 80000, 8, 2.0D)),

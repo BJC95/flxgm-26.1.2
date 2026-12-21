@@ -221,9 +221,10 @@ public class ModBlocks {
                 }
             });
     public static final DeferredBlock<Block> ROOTMOSS_CARPET = registerBlock("rootmoss_carpet",
-            properties -> new MossyCarpetBlock(properties
+            properties -> new RootmossCarpetBlock(properties
                     .strength(0.2f)
                     .explosionResistance(0.2f)
+                    .noOcclusion()
                     .sound(SoundType.MOSS))
 
             {
