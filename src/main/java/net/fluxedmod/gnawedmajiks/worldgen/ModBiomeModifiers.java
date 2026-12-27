@@ -21,7 +21,7 @@ public class ModBiomeModifiers {
 
         context.register(ADD_TEST_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
                 biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
-                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.GRIEF_PLACED_KEY)),
+                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.GRIEF)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
 
         // Example for individual biomes!

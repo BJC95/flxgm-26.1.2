@@ -18,6 +18,7 @@ public class ModSurfaceRules {
     private static final SurfaceRules.RuleSource TEARS = makeStateRule(ModBlocks.FROZEN_TEARS.get());
     private static final SurfaceRules.RuleSource COMPRESSED_TEARS = makeStateRule(ModBlocks.COMPRESSED_TEARS.get());
 
+    private static final SurfaceRules.RuleSource GASTROSHALE = makeStateRule(ModBlocks.GASTROSHALE.get());
 
     private static final SurfaceRules.RuleSource BEDROCK = makeStateRule(Blocks.BEDROCK);
 
@@ -58,13 +59,10 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(
                         SurfaceRules.isBiome(ModBiomes.GASTRIC_SPIRE),
                         SurfaceRules.sequence(
-                                // Obsidian on the undersides of ceilings
-                                SurfaceRules.ifTrue(SurfaceRules.UNDER_CEILING, TOOTHSLATE),
-                                // Obsidian on the undersides of floors (though less common in Nether caves)
-                                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, TOOTHSLATE),
-                                SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, TOOTHSLATE),
-                                // Default to glowstone if not under a ceiling or floor
-                                TOOTHSLATE))
+                                SurfaceRules.ifTrue(SurfaceRules.UNDER_CEILING, GASTROSHALE),
+                                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, GASTROSHALE),
+                                SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, GASTROSHALE),
+                                GASTROSHALE))
 
         );
     }

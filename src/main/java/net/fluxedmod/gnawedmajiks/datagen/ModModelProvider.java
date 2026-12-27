@@ -51,6 +51,8 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.NEUROSAND.get());
         blockModels.createTrivialCube(ModBlocks.GRIEF.get());
         blockModels.createTrivialCube(ModBlocks.ROOTMOSS.get());
+        blockModels.createTrivialCube(ModBlocks.GASTROSHALE.get());
+
         blockModels.createMossyCarpet(ModBlocks.ROOTMOSS_CARPET.get());
 
         createTopSideBottomBlock(ModBlocks.NEUROSANDSTONE.get(), blockModels);

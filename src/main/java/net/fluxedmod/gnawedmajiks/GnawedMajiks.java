@@ -12,6 +12,7 @@ import net.fluxedmod.gnawedmajiks.recipe.ModRecipes;
 import net.fluxedmod.gnawedmajiks.sound.ModSounds;
 import net.fluxedmod.gnawedmajiks.worldgen.biome.ModBiomes;
 import net.fluxedmod.gnawedmajiks.worldgen.biome.ModSurfaceRules;
+import net.fluxedmod.gnawedmajiks.worldgen.feature.ModFeatures;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.block.Blocks;
@@ -52,6 +53,7 @@ public class GnawedMajiks {
         ModRecipes.register(modEventBus);
 
         ModSounds.register(modEventBus);
+        ModFeatures.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

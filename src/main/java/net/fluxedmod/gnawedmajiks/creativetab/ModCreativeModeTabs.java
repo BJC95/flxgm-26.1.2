@@ -53,6 +53,8 @@ public class ModCreativeModeTabs {
                       output.accept(ModBlocks.SORROWSPRUCE_LEAVES.get());
                       output.accept(ModBlocks.GRIEF.get());
 
+                      output.accept(ModBlocks.GASTROSHALE.get());
+
                       output.accept(ModBlocks.ROOTMOSS.get());
                       output.accept(ModBlocks.ROOTMOSS_CARPET.get());
 

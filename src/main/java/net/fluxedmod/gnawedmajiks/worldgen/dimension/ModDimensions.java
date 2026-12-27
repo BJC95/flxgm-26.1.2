@@ -50,7 +50,7 @@ public class ModDimensions {
         var blocks = context.lookup(Registries.BLOCK);
 
         context.register(CAVITY_TYPE_KEY, new DimensionType(
-                false,
+                true,
                 true,
                 false,
                 false,
@@ -69,8 +69,8 @@ public class ModDimensions {
                         .set(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, ARGB.color(64,218,222,183))
                         .set(EnvironmentAttributes.CLOUD_COLOR, ARGB.color(0, 0, 0, 0))
                         .build(),
-                timelines.getOrThrow(TimelineTags.IN_OVERWORLD),
-                Optional.of(clocks.getOrThrow(WorldClocks.OVERWORLD))));
+                timelines.getOrThrow(TimelineTags.UNIVERSAL),
+                Optional.of(clocks.getOrThrow(WorldClocks.THE_END))));
     }
 
 

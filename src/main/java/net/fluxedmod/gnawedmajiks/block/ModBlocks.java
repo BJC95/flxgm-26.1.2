@@ -249,6 +249,12 @@ public class ModBlocks {
                 }
             });
 
+    public static final DeferredBlock<Block> GASTROSHALE = registerBlock("gastroshale",
+            properties -> new Block(properties
+                    .strength(1.5f)
+                    .explosionResistance(6f)
+                    .sound(SoundType.BASALT)));
+
     // PEDESTALS
     public static final DeferredBlock<Block> PRI_PEDESTAL = registerBlock("primary_dental_pedestal",
             properties -> new PriPedestalBlock(properties

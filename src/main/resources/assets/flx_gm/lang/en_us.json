@@ -7,7 +7,10 @@
   "item.flx_gm.enamel_controller": "Creative Enamel Controller",
 
   "block.flx_gm.toothslate": "Toothslate",
+  "block.flx_gm.rootmoss": "Rootmoss Block",
+  "block.flx_gm.rootmoss_carpet": "Rootmoss Carpet",
   "block.flx_gm.sanguine_toothslate": "Sanguine Toothslate",
+
   "block.flx_gm.neurosand": "Neurosand",
   "block.flx_gm.neurosandstone": "Neurosandstone",
 
@@ -24,9 +27,15 @@
   "block.flx_gm.stripped_sorrowspruce_wood": "Stripped Sorrowspruce Wood",
   "block.flx_gm.sorrowspruce_leaves": "Sorrowspruce Leaves",
   "block.flx_gm.sorrowspruce_sapling": "Sorrowspruce Sapling",
+  "block.flx_gm.frozen_tears": "Frozen Tears",
+  "block.flx_gm.compressed_tears": "Compressed Tears",
+  "block.flx_gm.concentrated_grief": "Concentrated Grief",
+
   "block.flx_gm.primary_dental_pedestal": "Primary Dental Pedestal",
   "block.flx_gm.secondary_dental_pedestal": "Secondary Dental Pedestal",
   "block.flx_gm.tertiary_dental_pedestal": "Tertiary Dental Pedestal",
+
+  "block.flx_gm.gastroshale": "Gastroshale",
 
   "effect.flx_gm.hyperdontia": "Hyperdontia",
 

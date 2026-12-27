@@ -6,6 +6,7 @@ import net.fluxedmod.gnawedmajiks.worldgen.dimension.ModDimensions;
 import net.fluxedmod.gnawedmajiks.worldgen.ModBiomeModifiers;
 import net.fluxedmod.gnawedmajiks.worldgen.ModConfiguredFeatures;
 import net.fluxedmod.gnawedmajiks.worldgen.ModPlacedFeatures;
+import net.fluxedmod.gnawedmajiks.worldgen.feature.ModFeatures;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;

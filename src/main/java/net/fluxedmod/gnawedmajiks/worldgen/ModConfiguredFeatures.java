@@ -3,6 +3,11 @@ package net.fluxedmod.gnawedmajiks.worldgen;
 import net.fluxedmod.gnawedmajiks.GnawedMajiks;
 import net.fluxedmod.gnawedmajiks.block.ModBlocks;
 import net.fluxedmod.gnawedmajiks.tag.ModTags;
+import net.fluxedmod.gnawedmajiks.worldgen.feature.GastricColumnsFeature;
+import net.fluxedmod.gnawedmajiks.worldgen.feature.ModFeatures;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.features.FeatureUtils;
@@ -16,6 +21,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
+import net.minecraft.world.level.levelgen.feature.BasaltColumnsFeature;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.*;
@@ -27,8 +33,10 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlac
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?,?>> GRIEF_KEY = registerKey("grief_ore");
@@ -37,6 +45,9 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> TEAR_SPIKE_KEY = registerKey("tear_spike_key");
     public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_VEGETATION = registerKey("rootmoss_vegetation_key");
     public static final ResourceKey<ConfiguredFeature<?,?>> ROOTMOSS_PATCH = registerKey("rootmoss_patch_key");
+    public static final ResourceKey<ConfiguredFeature<?,?>> GASTRIC_DELTA = registerKey("gastric_delta_key");
+    public static final ResourceKey<ConfiguredFeature<?,?>> SMALL_GASTRIC_COLUMNS = registerKey("small_gastric_columns_key");
+    public static final ResourceKey<ConfiguredFeature<?,?>> LARGE_GASTRIC_COLUMNS = registerKey("large_gastric_columns_key");
 
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -79,7 +90,7 @@ public class ModConfiguredFeatures {
                 )
         );
 
-        FeatureUtils.register(
+        register(
                 context,
                 ROOTMOSS_PATCH,
                 Feature.VEGETATION_PATCH,
@@ -97,8 +108,17 @@ public class ModConfiguredFeatures {
                 )
         );
 
-    }
+        register(
+                context,
+                GASTRIC_DELTA,
+                Feature.DELTA_FEATURE,
+                new DeltaFeatureConfiguration(Blocks.LAVA.defaultBlockState(), Blocks.MAGMA_BLOCK.defaultBlockState(), UniformInt.of(3, 7), UniformInt.of(0, 2))
+        );
 
+        register(context, SMALL_GASTRIC_COLUMNS, ModFeatures.GASTRIC_COLUMNS, new ColumnFeatureConfiguration(ConstantInt.of(1), UniformInt.of(1, 4)));
+        register(context, LARGE_GASTRIC_COLUMNS, ModFeatures.GASTRIC_COLUMNS, new ColumnFeatureConfiguration(UniformInt.of(2, 3), UniformInt.of(5, 10)));
+
+    }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(GnawedMajiks.MOD_ID, name));
