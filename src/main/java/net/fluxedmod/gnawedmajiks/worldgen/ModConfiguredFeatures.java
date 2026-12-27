@@ -115,8 +115,8 @@ public class ModConfiguredFeatures {
                 new DeltaFeatureConfiguration(Blocks.LAVA.defaultBlockState(), Blocks.MAGMA_BLOCK.defaultBlockState(), UniformInt.of(3, 7), UniformInt.of(0, 2))
         );
 
-        register(context, SMALL_GASTRIC_COLUMNS, ModFeatures.GASTRIC_COLUMNS, new ColumnFeatureConfiguration(ConstantInt.of(1), UniformInt.of(1, 4)));
-        register(context, LARGE_GASTRIC_COLUMNS, ModFeatures.GASTRIC_COLUMNS, new ColumnFeatureConfiguration(UniformInt.of(2, 3), UniformInt.of(5, 10)));
+        register(context, SMALL_GASTRIC_COLUMNS, ModFeatures.GASTRIC_COLUMNS.get(), new ColumnFeatureConfiguration(ConstantInt.of(1), UniformInt.of(1, 4)));
+        register(context, LARGE_GASTRIC_COLUMNS, ModFeatures.GASTRIC_COLUMNS.get(), new ColumnFeatureConfiguration(UniformInt.of(2, 3), UniformInt.of(5, 10)));
 
     }
 
